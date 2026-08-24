@@ -83,7 +83,7 @@ export function Gallery() {
         </div>
 
         {/* Masonry */}
-        <div className="mt-14 columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
+        <div className="mt-14 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
           {visibleItems.map((item, index) => (
             <button
               key={item.src}

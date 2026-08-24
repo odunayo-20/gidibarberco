@@ -36,7 +36,7 @@ export function Hero() {
           <Reveal delay={120}>
             <h1
               id="hero-heading"
-              className="mt-6 font-display text-[clamp(3.6rem,10vw,7.5rem)] font-semibold uppercase leading-[0.94] tracking-tight"
+              className="mt-6 font-display text-[clamp(2.25rem,8vw,7.5rem)] font-semibold uppercase leading-[0.94] tracking-tight"
             >
               <span className="block">{hero.titleTop}</span>
               <span className="block text-outline-accent">

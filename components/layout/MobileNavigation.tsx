@@ -37,7 +37,7 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
         <Link
           href="#top"
           onClick={close}
-          className="font-display text-xl font-semibold uppercase tracking-[0.12em]"
+          className="font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.12em]"
         >
           {siteConfig.brand.nameFirstWord}
           <span className="text-accent">{siteConfig.brand.nameAccent}</span>

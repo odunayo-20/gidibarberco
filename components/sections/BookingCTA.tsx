@@ -33,7 +33,7 @@ export function BookingCTA() {
         <Reveal delay={120}>
           <h2
             id={`${booking.id}-heading`}
-            className="mt-7 font-display text-[clamp(2.75rem,7vw,5.5rem)] font-semibold uppercase leading-[0.96] tracking-tight"
+            className="mt-7 font-display text-[clamp(2.00rem,7vw,5.5rem)] font-semibold uppercase leading-[0.96] tracking-tight"
           >
             {booking.titleTop}{" "}
             <span className="block text-accent">{booking.titleAccent}</span>
@@ -47,7 +47,7 @@ export function BookingCTA() {
         </Reveal>
 
         <Reveal delay={360}>
-          <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
             <a
               href={booking.primaryCta.href}
               target="_blank"

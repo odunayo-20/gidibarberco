@@ -61,7 +61,7 @@ export function GalleryLightbox({
         <DialogTitle className="sr-only">{current.alt}</DialogTitle>
 
         {/* Top chrome */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between p-5">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between p-5">
           <span
             aria-hidden
             className="font-display text-sm tracking-[0.3em] text-muted"
@@ -80,7 +80,7 @@ export function GalleryLightbox({
         </div>
 
         {/* Stage */}
-        <div className="flex h-full items-center justify-center px-20 py-20 md:px-28">
+        <div className="flex h-full items-center justify-center px-4 py-16 sm:px-12 md:px-28">
           <figure className="flex max-h-full w-full max-w-4xl flex-col items-center">
             <div className="relative h-[68vh] w-full">
               <Image
@@ -103,7 +103,7 @@ export function GalleryLightbox({
           type="button"
           onClick={goPrev}
           aria-label="Previous image"
-          className="absolute inset-y-0 left-0 z-10 flex w-16 items-center justify-center text-muted transition-colors hover:text-accent-strong md:w-20"
+          className="absolute inset-y-0 left-0 z-10 flex w-12 items-center justify-center text-muted transition-colors hover:text-accent-strong sm:w-16 md:w-20"
         >
           <ChevronLeft className="size-8" strokeWidth={1.5} />
         </button>
@@ -111,7 +111,7 @@ export function GalleryLightbox({
           type="button"
           onClick={goNext}
           aria-label="Next image"
-          className="absolute inset-y-0 right-0 z-10 flex w-16 items-center justify-center text-muted transition-colors hover:text-accent-strong md:w-20"
+          className="absolute inset-y-0 right-0 z-10 flex w-12 items-center justify-center text-muted transition-colors hover:text-accent-strong sm:w-16 md:w-20"
         >
           <ChevronRight className="size-8" strokeWidth={1.5} />
         </button>

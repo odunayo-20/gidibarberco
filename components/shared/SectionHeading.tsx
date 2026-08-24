@@ -32,7 +32,7 @@ export function SectionHeading({
         <span aria-hidden className="h-px w-8 bg-accent/70" />
         {eyebrow}
       </p>
-      <h2 className="font-display text-4xl font-medium uppercase leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+      <h2 className="font-display text-3xl font-medium uppercase leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
         {title}
       </h2>
       {description ? (

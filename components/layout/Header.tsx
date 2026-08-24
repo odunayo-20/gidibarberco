@@ -34,7 +34,7 @@ export function Header() {
         <Link
           href="#top"
           aria-label={`${siteConfig.brand.name} — back to top`}
-          className="font-display text-xl font-semibold uppercase tracking-[0.12em] text-foreground"
+          className="font-display text-lg sm:text-xl font-semibold uppercase tracking-[0.12em] text-foreground"
         >
           {siteConfig.brand.nameFirstWord}
           <span className="text-accent">{siteConfig.brand.nameAccent}</span>
