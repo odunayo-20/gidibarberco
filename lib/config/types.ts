@@ -21,6 +21,9 @@ export interface ImageAsset {
 
 export interface BrandConfig {
   name: string;
+  nameFirstWord: string;
+  nameAccent: string;
+  nameRest: string;
   shortName: string;
   tagline: string;
   established: string;

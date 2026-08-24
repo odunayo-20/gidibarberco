@@ -34,13 +34,14 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
           Site navigation, booking and contact shortcuts.
         </SheetDescription>
 
-        {/* Brand */}
         <Link
           href="#top"
           onClick={close}
           className="font-display text-xl font-semibold uppercase tracking-[0.12em]"
         >
-          Blade<span className="text-accent"> & </span>Co.
+          {siteConfig.brand.nameFirstWord}
+          <span className="text-accent">{siteConfig.brand.nameAccent}</span>
+          {siteConfig.brand.nameRest}
         </Link>
 
         {/* Primary links */}

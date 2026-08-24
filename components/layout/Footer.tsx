@@ -20,10 +20,12 @@ export function Footer() {
               href="#top"
               className="font-display text-2xl font-semibold uppercase tracking-[0.12em]"
             >
-              Blade<span className="text-accent"> & </span>Co.
+              {siteConfig.brand.nameFirstWord}
+              <span className="text-accent">{siteConfig.brand.nameAccent}</span>
+              {siteConfig.brand.nameRest}
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              {siteConfig.brand.tagline} in Portland since{" "}
+              {siteConfig.brand.tagline} since{" "}
               {siteConfig.brand.established}. {siteConfig.footer.note}
             </p>
             <div className="mt-6 flex items-center gap-5">

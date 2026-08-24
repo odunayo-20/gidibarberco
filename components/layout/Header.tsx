@@ -36,7 +36,9 @@ export function Header() {
           aria-label={`${siteConfig.brand.name} — back to top`}
           className="font-display text-xl font-semibold uppercase tracking-[0.12em] text-foreground"
         >
-          Blade<span className="text-accent"> & </span>Co.
+          {siteConfig.brand.nameFirstWord}
+          <span className="text-accent">{siteConfig.brand.nameAccent}</span>
+          {siteConfig.brand.nameRest}
           <span className="sr-only"> — back to top</span>
         </Link>
 
