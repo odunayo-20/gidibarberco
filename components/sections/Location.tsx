@@ -23,7 +23,7 @@ export function Location() {
     <section
       id={location.id}
       aria-labelledby={`${location.id}-heading`}
-      className="scroll-mt-20 py-24 lg:py-32"
+      className="scroll-mt-20 py-16 md:py-24 lg:py-32"
     >
       <div className="mx-auto grid max-w-7xl gap-16 px-5 md:px-8 lg:grid-cols-2 lg:gap-12">
         {/* Details */}
@@ -140,7 +140,7 @@ export function Location() {
 
         {/* Map placeholder */}
         <Reveal delay={200} className="h-full">
-          <div className="relative flex min-h-[380px] h-full flex-col items-center justify-center overflow-hidden border border-line bg-surface p-10 text-center lg:min-h-[560px]">
+          <div className="relative flex min-h-[380px] h-full flex-col items-center justify-center overflow-hidden border border-line bg-surface p-6 sm:p-10 text-center lg:min-h-[560px]">
             <div aria-hidden className="absolute inset-0 bg-noise" />
             <span
               aria-hidden

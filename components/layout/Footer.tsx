@@ -156,7 +156,7 @@ export function Footer() {
         {/* ── Bottom bar ─────────────────────────────────────────────── */}
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {brand.name}. All rights reserved.
+            © <span suppressHydrationWarning>{year}</span> {brand.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
             <a href="#" className="transition-colors hover:text-accent-strong">

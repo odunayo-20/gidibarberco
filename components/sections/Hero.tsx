@@ -27,7 +27,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid min-h-svh max-w-7xl gap-0 px-5 md:px-8 lg:grid-cols-[1fr_1fr] lg:gap-0">
         {/* ── Left — Copy ───────────────────────────────────────────── */}
-        <div className="flex flex-col justify-center order-2 pb-20 pt-36 lg:order-1 lg:pb-28 lg:pt-40 lg:pr-12">
+        <div className="flex flex-col justify-center order-2 pb-16 pt-10 md:pb-20 md:pt-12 lg:order-1 lg:pb-28 lg:pt-40 lg:pr-12">
 
           {/* Eyebrow */}
           <Reveal>
@@ -41,7 +41,7 @@ export function Hero() {
           <Reveal delay={120}>
             <h1
               id="hero-heading"
-              className="mt-6 font-display text-[clamp(2.75rem,8.5vw,7rem)] font-semibold uppercase leading-[0.91] tracking-tight"
+              className="mt-6 font-display text-[clamp(2.25rem,7.5vw,5.5rem)] font-semibold uppercase leading-[0.92] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl lg:leading-[0.9]"
             >
               <span className="block text-foreground">{hero.titleTop}</span>
               <span className="block text-accent">{hero.titleAccent}</span>
@@ -131,10 +131,10 @@ export function Hero() {
               aria-hidden
               className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent lg:hidden"
             />
-            {/* Subtle top gradient on desktop */}
+            {/* Subtle top gradient on desktop and mobile */}
             <div
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-transparent hidden lg:block"
+              className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-transparent"
             />
           </div>
 

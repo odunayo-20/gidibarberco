@@ -30,7 +30,7 @@ export function WhyChooseUs() {
       aria-labelledby={`${whyUs.id}-heading`}
       className="scroll-mt-20 border-y border-line bg-surface"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 md:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20 lg:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20 lg:py-32">
 
         {/* ── Left — image ────────────────────────────────────────── */}
         <Reveal className="relative">
@@ -55,18 +55,15 @@ export function WhyChooseUs() {
             />
           </div>
 
-          {/* Inline stats strip — overlaps the image bottom */}
+          {/* Inline stats strip — overlaps the image bottom on desktop, flows naturally on mobile */}
           <div
             aria-hidden={false}
-            className="absolute -bottom-6 left-0 right-0 mx-6 grid grid-cols-4 border border-line bg-card shadow-2xl lg:mx-0"
+            className="relative mt-6 grid grid-cols-2 divide-x divide-y divide-line border border-line bg-card shadow-2xl lg:absolute lg:-bottom-6 lg:left-0 lg:right-0 lg:mt-0 lg:grid-cols-4 lg:divide-y-0"
           >
-            {stats.map((stat, i) => (
+            {stats.map((stat) => (
               <div
                 key={stat.label}
-                className={cn(
-                  "flex flex-col items-center py-4 text-center",
-                  i > 0 && "border-l border-line",
-                )}
+                className="flex flex-col items-center py-4 text-center px-2"
               >
                 <span className="font-display text-xl font-semibold text-accent sm:text-2xl">
                   {stat.value}

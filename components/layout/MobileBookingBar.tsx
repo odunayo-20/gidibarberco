@@ -51,7 +51,7 @@ export function MobileBookingBar() {
         href={siteConfig.booking.primaryCta.href}
         tabIndex={visible ? 0 : -1}
         inert={!visible}
-        className="flex h-12 w-full items-center justify-center gap-2.5 bg-accent text-xs font-bold uppercase tracking-[0.18em] text-[#171309] active:translate-y-px"
+        className="flex h-12 w-full items-center justify-center gap-2.5 bg-accent text-xs font-bold uppercase tracking-[0.18em] text-[#080808] active:translate-y-px"
       >
         <CalendarCheck aria-hidden className="size-4" />
         Book Appointment

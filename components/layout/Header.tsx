@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { MapPin, Phone, Menu } from "lucide-react";
+import { MapPin, Phone, Menu, CalendarCheck } from "lucide-react";
 
 import { siteConfig } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
@@ -112,7 +112,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
+          {/* Full text button — tablet and up */}
           <Button
             asChild
             size="sm"
@@ -124,7 +125,18 @@ export function Header() {
             </a>
           </Button>
 
-          {/* Mobile trigger */}
+          {/* Icon-only booking button — mobile only */}
+          <a
+            href={siteConfig.booking.primaryCta.href}
+            target={siteConfig.booking.primaryCta.external ? "_blank" : undefined}
+            rel={siteConfig.booking.primaryCta.external ? "noopener noreferrer" : undefined}
+            aria-label="Book an appointment"
+            className="inline-flex size-10 items-center justify-center bg-accent text-[#080808] transition-colors hover:bg-accent-strong md:hidden"
+          >
+            <CalendarCheck aria-hidden className="size-4" />
+          </a>
+
+          {/* Hamburger — below desktop breakpoint */}
           <button
             type="button"
             onClick={() => setOpen(true)}

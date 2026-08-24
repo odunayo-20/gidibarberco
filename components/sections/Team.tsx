@@ -13,7 +13,7 @@ export function Team() {
     <section
       id={team.id}
       aria-labelledby={`${team.id}-heading`}
-      className="scroll-mt-20 py-24 lg:py-32"
+      className="scroll-mt-20 py-16 md:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
@@ -28,7 +28,7 @@ export function Team() {
           {team.members.map((member, index) => (
             <Reveal key={member.name} delay={index * 130}>
               <article className="group">
-                <div className="relative aspect-[3/4] overflow-hidden border border-line">
+                <div className="relative aspect-[3/4] overflow-hidden border border-line" style={{ position: "relative" }}>
                   <Image
                     src={member.image.src}
                     alt={member.image.alt}

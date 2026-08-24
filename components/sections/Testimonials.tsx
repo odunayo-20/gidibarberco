@@ -91,7 +91,7 @@ export function Testimonials() {
     <section
       id={testimonials.id}
       aria-labelledby={`${testimonials.id}-heading`}
-      className="scroll-mt-20 border-y border-line bg-surface py-24 lg:py-32"
+      className="scroll-mt-20 border-y border-line bg-surface py-16 md:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         {/* Header row */}

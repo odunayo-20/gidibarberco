@@ -12,7 +12,7 @@ export function BookingCTA() {
     <section
       id={booking.id}
       aria-labelledby={`${booking.id}-heading`}
-      className="relative scroll-mt-20 overflow-hidden border-y border-line py-28 lg:py-40"
+      className="relative scroll-mt-20 overflow-hidden border-y border-line py-20 md:py-28 lg:py-40"
     >
       {/* Dual glow */}
       <div

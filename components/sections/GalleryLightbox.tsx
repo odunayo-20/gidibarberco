@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -29,6 +29,8 @@ export function GalleryLightbox({
   const isOpen = index !== null && images.length > 0;
   const current = isOpen && index !== null ? images[index] : null;
 
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+
   const goPrev = useCallback(() => {
     if (index === null || images.length === 0) return;
     onNavigate((index - 1 + images.length) % images.length);
@@ -39,6 +41,7 @@ export function GalleryLightbox({
     onNavigate((index + 1) % images.length);
   }, [index, images.length, onNavigate]);
 
+  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -49,6 +52,27 @@ export function GalleryLightbox({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, goPrev, goNext]);
 
+  // Touch handlers for swipe support
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diffX = touchStartX - touchEndX;
+
+    // Minimum swipe distance threshold (50px)
+    if (Math.abs(diffX) > 50) {
+      if (diffX > 0) {
+        goNext();
+      } else {
+        goPrev();
+      }
+    }
+    setTouchStartX(null);
+  };
+
   if (!current) {
     return (
       <Dialog open={false} onOpenChange={(open) => !open && onClose()} />
@@ -57,7 +81,12 @@ export function GalleryLightbox({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent aria-label="Gallery image viewer">
+      <DialogContent
+        aria-label="Gallery image viewer"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="touch-pan-y"
+      >
         <DialogTitle className="sr-only">{current.alt}</DialogTitle>
 
         {/* Top chrome */}
@@ -73,47 +102,47 @@ export function GalleryLightbox({
             type="button"
             onClick={onClose}
             aria-label="Close viewer"
-            className="pointer-events-auto flex size-11 items-center justify-center border border-line bg-card text-muted transition-colors hover:text-foreground"
+            className="pointer-events-auto flex size-11 items-center justify-center border border-line bg-card text-muted transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
           >
             <X className="size-5" />
           </button>
         </div>
 
         {/* Stage */}
-        <div className="flex h-full items-center justify-center px-4 py-16 sm:px-12 md:px-28">
+        <div className="flex h-full items-center justify-center px-4 py-12 sm:px-12 md:px-28">
           <figure className="flex max-h-full w-full max-w-4xl flex-col items-center">
-            <div className="relative h-[68vh] w-full">
+            <div className="relative h-[65vh] w-full">
               <Image
                 src={current.src}
                 alt={current.alt}
                 fill
-                sizes="90vw"
-                className="object-contain"
+                sizes="(max-width: 768px) 95vw, 80vw"
+                className="object-contain select-none"
                 priority
               />
             </div>
-            <figcaption className="mt-6 max-w-full truncate text-center text-sm text-muted">
+            <figcaption className="mt-4 max-w-full truncate text-center text-sm text-muted">
               {categoryLabels[current.category]} — {current.alt}
             </figcaption>
           </figure>
         </div>
 
-        {/* Navigation */}
+        {/* Floating Navigation Controls */}
         <button
           type="button"
           onClick={goPrev}
           aria-label="Previous image"
-          className="absolute inset-y-0 left-0 z-10 flex w-12 items-center justify-center text-muted transition-colors hover:text-accent-strong sm:w-16 md:w-20"
+          className="absolute left-2 top-1/2 z-30 flex size-11 -translate-y-1/2 items-center justify-center border border-line bg-card/80 text-muted backdrop-blur-sm transition-colors hover:bg-card hover:text-accent-strong focus:outline-none focus:ring-2 focus:ring-accent sm:left-4 sm:size-12 md:left-6"
         >
-          <ChevronLeft className="size-8" strokeWidth={1.5} />
+          <ChevronLeft className="size-5 sm:size-6" strokeWidth={2} />
         </button>
         <button
           type="button"
           onClick={goNext}
           aria-label="Next image"
-          className="absolute inset-y-0 right-0 z-10 flex w-12 items-center justify-center text-muted transition-colors hover:text-accent-strong sm:w-16 md:w-20"
+          className="absolute right-2 top-1/2 z-30 flex size-11 -translate-y-1/2 items-center justify-center border border-line bg-card/80 text-muted backdrop-blur-sm transition-colors hover:bg-card hover:text-accent-strong focus:outline-none focus:ring-2 focus:ring-accent sm:right-4 sm:size-12 md:right-6"
         >
-          <ChevronRight className="size-8" strokeWidth={1.5} />
+          <ChevronRight className="size-5 sm:size-6" strokeWidth={2} />
         </button>
       </DialogContent>
     </Dialog>

@@ -15,14 +15,14 @@ export function FeaturedWork() {
       aria-labelledby={`${featuredWork.id}-heading`}
       className="border-y border-line bg-surface"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 md:px-8 lg:grid-cols-2 lg:gap-20 lg:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-2 lg:gap-20 lg:py-32">
         {/* Visual */}
         <Reveal className="relative">
           <div
             aria-hidden
             className="absolute -right-4 top-4 hidden h-full w-full border border-accent/40 lg:block"
           />
-          <div className="relative aspect-[4/5] w-full overflow-hidden border border-line sm:aspect-[3/2] lg:aspect-[4/5]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden border border-line sm:aspect-[3/2] lg:aspect-[4/5]" style={{ position: "relative" }}>
             <Image
               src={featuredWork.image.src}
               alt={featuredWork.image.alt}

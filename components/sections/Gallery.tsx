@@ -45,46 +45,58 @@ export function Gallery() {
     <section
       id={gallery.id}
       aria-labelledby={`${gallery.id}-heading`}
-      className="scroll-mt-20 py-24 lg:py-32"
+      className="scroll-mt-20 py-16 md:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-          <SectionHeading
-            eyebrow="OUR WORK"
-            title={gallery.title}
-            description={gallery.description}
-            className="max-w-xl"
-            divider
-          />
 
-          {/* Category filters — horizontally scrollable on small screens */}
-          <Reveal delay={150}>
-            <div
-              role="group"
-              aria-label="Filter work by category"
-              className="flex max-w-full gap-2 overflow-x-auto pb-1"
+        {/* ── Section heading ─────────────────────────────────────────── */}
+        <SectionHeading
+          eyebrow="OUR WORK"
+          title={gallery.title}
+          description={gallery.description}
+          className="max-w-xl"
+          divider
+        />
+
+        {/* ── Category filter chips ────────────────────────────────────
+            On mobile: single horizontally-scrollable row, scrollbar hidden.
+            On md+:    chips wrap naturally into multiple lines.
+        ─────────────────────────────────────────────────────────────── */}
+        <Reveal delay={150}>
+          <div
+            role="group"
+            aria-label="Filter work by category"
+            className={cn(
+              "mt-8 flex gap-2 md:mt-10",
+              // Mobile: horizontal scroll, hide scrollbar
+              "overflow-x-auto overscroll-x-contain pb-2",
+              "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+              // md+: let chips wrap
+              "md:flex-wrap md:overflow-x-visible md:pb-0",
+            )}
+          >
+            <FilterChip
+              active={filter === "all"}
+              onClick={() => setFilter("all")}
             >
+              All Work
+            </FilterChip>
+            {categories.map((category) => (
               <FilterChip
-                active={filter === "all"}
-                onClick={() => setFilter("all")}
+                key={category}
+                active={filter === category}
+                onClick={() => setFilter(category)}
               >
-                All Work
+                {gallery.categoryLabels[category]}
               </FilterChip>
-              {categories.map((category) => (
-                <FilterChip
-                  key={category}
-                  active={filter === category}
-                  onClick={() => setFilter(category)}
-                >
-                  {gallery.categoryLabels[category]}
-                </FilterChip>
-              ))}
-            </div>
-          </Reveal>
-        </div>
+            ))}
+          </div>
+        </Reveal>
 
-        {/* Masonry */}
-        <div className="mt-14 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+        {/* ── Masonry grid ─────────────────────────────────────────────
+            columns-1 on mobile, 2 on sm, 3 on lg
+        ─────────────────────────────────────────────────────────────── */}
+        <div className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
           {visibleItems.map((item, index) => (
             <button
               key={item.src}
@@ -92,13 +104,16 @@ export function Gallery() {
               onClick={() => setOpenIndex(index)}
               className="group relative block w-full cursor-pointer break-inside-avoid overflow-hidden border border-line text-left"
             >
-              <div className={cn("relative w-full", ratioClasses[item.ratio])}>
+              <div
+                className={cn("relative w-full", ratioClasses[item.ratio])}
+                style={{ position: "relative" }}
+              >
                 <Image
                   src={item.src}
                   alt={item.alt}
                   fill
                   loading="lazy"
-                  sizes="(min-width: 1024px) 33vw, 50vw"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
                 {/* Hover overlay */}
@@ -150,9 +165,12 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "shrink-0 whitespace-nowrap border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] transition-colors",
+        // Base: touch-friendly height, no wrapping, consistent border style
+        "min-h-[40px] shrink-0 whitespace-nowrap border px-4 py-2",
+        "text-[11px] font-bold uppercase tracking-[0.2em]",
+        "transition-colors duration-200",
         active
-          ? "border-accent bg-accent text-[#171309]"
+          ? "border-accent bg-accent text-[#080808]"
           : "border-line bg-transparent text-muted hover:border-accent hover:text-accent-strong",
       )}
     >
