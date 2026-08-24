@@ -50,10 +50,11 @@ export function Gallery() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
           <SectionHeading
-            eyebrow={gallery.eyebrow}
+            eyebrow="OUR WORK"
             title={gallery.title}
             description={gallery.description}
             className="max-w-xl"
+            divider
           />
 
           {/* Category filters — horizontally scrollable on small screens */}

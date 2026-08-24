@@ -54,9 +54,9 @@ export function FeaturedWork() {
         {/* Story */}
         <div>
           <Reveal>
-            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.32em] text-accent">
-              <span aria-hidden className="h-px w-10 bg-accent/70" />
-              {featuredWork.eyebrow}
+            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.34em] text-accent">
+              <span aria-hidden className="h-px w-10 bg-accent/60" />
+              Featured Look
             </p>
           </Reveal>
 

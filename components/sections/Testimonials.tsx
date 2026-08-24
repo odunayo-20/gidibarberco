@@ -1,4 +1,7 @@
-import { Quote } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import type { TestimonialConfig } from "@/lib/config/types";
 import { siteConfig } from "@/lib/config/site";
@@ -7,6 +10,19 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { StarRating } from "@/components/shared/StarRating";
 import { Reveal } from "@/components/shared/Reveal";
 
+/** Deterministic pastel-dark avatar background from initials */
+function getAvatarColor(name: string) {
+  const colors = [
+    "hsl(35, 55%, 22%)",
+    "hsl(200, 30%, 18%)",
+    "hsl(280, 25%, 18%)",
+    "hsl(15, 50%, 20%)",
+    "hsl(160, 25%, 18%)",
+  ];
+  const idx = name.charCodeAt(0) % colors.length;
+  return colors[idx];
+}
+
 function TestimonialCard({
   item,
   featured = false,
@@ -14,31 +30,50 @@ function TestimonialCard({
   item: TestimonialConfig;
   featured?: boolean;
 }) {
+  const initials = item.name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
-    <figure>
-      <Quote
-        aria-hidden
-        className={cn("fill-accent/15 text-accent", featured ? "size-9" : "size-7")}
-        strokeWidth={1}
-      />
+    <figure
+      className={cn(
+        "flex h-full flex-col border border-line bg-card p-7 transition-all duration-300",
+        featured && "border-accent/30",
+      )}
+    >
+      {/* Stars */}
+      <StarRating rating={item.rating} />
+
+      {/* Quote */}
       <blockquote
         className={cn(
-          "mt-5 leading-relaxed text-foreground/90",
-          featured ? "text-xl lg:text-2xl" : "text-base",
+          "mt-5 flex-1 leading-relaxed text-foreground/90",
+          featured ? "text-lg" : "text-base",
         )}
       >
         &ldquo;{item.quote}&rdquo;
       </blockquote>
-      <figcaption className="mt-7 flex items-end justify-between gap-4">
+
+      {/* Author */}
+      <figcaption className="mt-7 flex items-center gap-4">
+        <div
+          aria-hidden
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-accent/30 font-display text-sm font-semibold text-accent"
+          style={{ background: getAvatarColor(item.name) }}
+        >
+          {initials}
+        </div>
         <div>
-          <p className="font-display text-base font-medium uppercase tracking-[0.14em] text-foreground">
+          <p className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
             {item.name}
           </p>
-          <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-muted">
+          <p className="mt-0.5 text-[11px] uppercase tracking-[0.2em] text-muted">
             {item.service}
           </p>
         </div>
-        <StarRating rating={item.rating} className="shrink-0" />
       </figcaption>
     </figure>
   );
@@ -46,18 +81,25 @@ function TestimonialCard({
 
 export function Testimonials() {
   const { testimonials } = siteConfig;
+  const [active, setActive] = useState(0);
+  const total = testimonials.items.length;
+
+  const prev = () => setActive((a) => (a - 1 + total) % total);
+  const next = () => setActive((a) => (a + 1) % total);
 
   return (
     <section
       id={testimonials.id}
       aria-labelledby={`${testimonials.id}-heading`}
-      className="scroll-mt-20 border-y border-line bg-surface"
+      className="scroll-mt-20 border-y border-line bg-surface py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        {/* Header row */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow={testimonials.eyebrow}
-            title={testimonials.title}
+            eyebrow="WHAT OUR CLIENTS SAY"
+            title="Happy Clients"
+            divider
           />
           <Reveal delay={150}>
             <div className="flex items-center gap-3 pb-1">
@@ -69,22 +111,58 @@ export function Testimonials() {
           </Reveal>
         </div>
 
-        {/* Editorial columns — first quote leads */}
-        <div className="mt-16 grid gap-14 md:grid-cols-[1.25fr_1fr_1fr] md:gap-0">
-          {testimonials.items.map((item, index) => (
-            <Reveal
-              key={item.name}
-              delay={index * 120}
-              className={cn(
-                "md:px-10 lg:px-12",
-                index > 0 && "md:border-l md:border-line",
-                index === 0 && "md:pl-0",
-                index === testimonials.items.length - 1 && "md:pr-0",
-              )}
+        {/* Desktop — editorial 3-column */}
+        <Reveal delay={200} className="mt-16 hidden md:block">
+          <div className="grid gap-5 md:grid-cols-3">
+            {testimonials.items.map((item, index) => (
+              <TestimonialCard
+                key={item.name}
+                item={item}
+                featured={index === 0}
+              />
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Mobile carousel */}
+        <div className="mt-12 md:hidden">
+          <TestimonialCard item={testimonials.items[active]} featured />
+
+          {/* Navigation */}
+          <div className="mt-6 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous review"
+              className="flex size-10 items-center justify-center border border-line text-muted transition-colors hover:border-accent hover:text-accent-strong"
             >
-              <TestimonialCard item={item} featured={index === 0} />
-            </Reveal>
-          ))}
+              <ChevronLeft className="size-5" />
+            </button>
+
+            <div className="flex gap-2">
+              {testimonials.items.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-label={`Go to review ${i + 1}`}
+                  className={cn(
+                    "h-1.5 transition-all duration-300",
+                    i === active ? "w-6 bg-accent" : "w-1.5 bg-muted/40",
+                  )}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next review"
+              className="flex size-10 items-center justify-center border border-line text-muted transition-colors hover:border-accent hover:text-accent-strong"
+            >
+              <ChevronRight className="size-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

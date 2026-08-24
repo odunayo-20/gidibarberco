@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarCheck } from "lucide-react";
 
 import { siteConfig } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
@@ -14,98 +14,136 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden"
+      className="relative min-h-svh overflow-hidden bg-background"
     >
-      {/* Texture + one restrained glow */}
-      <div aria-hidden className="absolute inset-0 bg-noise" />
+      {/* ── Background noise texture ──────────────────────────────────── */}
+      <div aria-hidden className="absolute inset-0 bg-noise opacity-60" />
+
+      {/* ── Subtle warm glow top-right ────────────────────────────────── */}
       <div
         aria-hidden
-        className="absolute -top-48 right-[-12%] h-[560px] w-[560px] rounded-full bg-accent/10 blur-[150px]"
+        className="pointer-events-none absolute -top-32 right-0 h-[600px] w-[500px] rounded-full bg-accent/8 blur-[180px]"
       />
 
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 pb-20 pt-28 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:pb-28 lg:pt-44">
-        {/* Copy */}
-        <div className="order-2 lg:order-1">
+      <div className="relative mx-auto grid min-h-svh max-w-7xl gap-0 px-5 md:px-8 lg:grid-cols-[1fr_1fr] lg:gap-0">
+        {/* ── Left — Copy ───────────────────────────────────────────── */}
+        <div className="flex flex-col justify-center order-2 pb-20 pt-36 lg:order-1 lg:pb-28 lg:pt-40 lg:pr-12">
+
+          {/* Eyebrow */}
           <Reveal>
-            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.32em] text-accent">
-              <span aria-hidden className="h-px w-10 bg-accent/70" />
+            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.38em] text-accent">
+              <span aria-hidden className="h-px w-10 bg-accent/60" />
               {hero.eyebrow}
             </p>
           </Reveal>
 
+          {/* Main headline */}
           <Reveal delay={120}>
             <h1
               id="hero-heading"
-              className="mt-6 font-display text-[clamp(2.25rem,8vw,7.5rem)] font-semibold uppercase leading-[0.94] tracking-tight"
+              className="mt-6 font-display text-[clamp(2.75rem,8.5vw,7rem)] font-semibold uppercase leading-[0.91] tracking-tight"
             >
-              <span className="block">{hero.titleTop}</span>
-              <span className="block text-outline-accent">
-                {hero.titleAccent}
-              </span>
+              <span className="block text-foreground">{hero.titleTop}</span>
+              <span className="block text-accent">{hero.titleAccent}</span>
             </h1>
           </Reveal>
 
+          {/* Body */}
           <Reveal delay={240}>
-            <p className="mt-7 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-7 max-w-md text-base leading-relaxed text-muted sm:text-[1.0625rem]">
               {hero.description}
             </p>
           </Reveal>
 
+          {/* CTAs */}
           <Reveal delay={360}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href={hero.primaryCta.href}
                 className={cn(buttonVariants({ size: "lg" }))}
               >
+                <CalendarCheck aria-hidden className="size-4" />
                 {hero.primaryCta.label}
-                <ArrowRight aria-hidden />
               </a>
               <a
                 href={hero.secondaryCta.href}
                 className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
               >
                 {hero.secondaryCta.label}
+                <ArrowRight aria-hidden className="size-4" />
               </a>
             </div>
           </Reveal>
 
+          {/* Social proof */}
           <Reveal delay={480}>
-            <div className="mt-9 flex items-center gap-3">
-              <StarRating rating={5} />
-              <span className="text-sm text-muted">
-                {testimonials.sourceLabel}
-              </span>
+            <div className="mt-10 flex items-center gap-4 border-t border-line pt-8">
+              {/* Stacked avatars */}
+              <div className="flex -space-x-2.5" aria-hidden>
+                {[1, 2, 3, 4].map((n) => (
+                  <div
+                    key={n}
+                    className="size-9 rounded-full border-2 border-background bg-card ring-1 ring-accent/20 overflow-hidden flex items-center justify-center"
+                    style={{
+                      background: `hsl(${n * 47 + 20}, 15%, 22%)`,
+                    }}
+                  >
+                    <span className="text-[10px] font-bold text-accent">
+                      {["T", "W", "E", "C"][n - 1]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <StarRating rating={5} />
+                  <span className="text-sm font-semibold text-foreground">4.9</span>
+                </div>
+                <p className="mt-0.5 text-xs text-muted">{testimonials.sourceLabel}</p>
+              </div>
             </div>
           </Reveal>
         </div>
 
-        {/* Visual */}
-        <Reveal delay={200} className="relative order-1 lg:order-2">
-          <div
-            aria-hidden
-            className="absolute -left-4 top-4 hidden h-full w-full border border-accent/40 lg:block"
-          />
-          <div className="relative aspect-[4/5] w-full overflow-hidden border border-line sm:aspect-[3/2] lg:aspect-[4/5]">
+        {/* ── Right — Hero image ────────────────────────────────────── */}
+        <Reveal
+          delay={180}
+          className="relative order-1 -mx-5 md:-mx-8 lg:order-2 lg:mx-0"
+        >
+          {/* Full bleed image panel */}
+          <div className="relative h-72 w-full sm:h-96 lg:absolute lg:inset-0 lg:h-full">
             <Image
               src={hero.image.src}
               alt={hero.image.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              className="object-cover"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-top lg:object-center"
             />
+
+            {/* Gradient overlay — left fade on desktop so copy remains readable */}
             <div
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-background/55 via-transparent to-background/10"
+              className="absolute inset-0 bg-gradient-to-r from-background via-background/20 to-transparent hidden lg:block"
+            />
+            {/* Bottom fade on mobile */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent lg:hidden"
+            />
+            {/* Subtle top gradient on desktop */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-transparent hidden lg:block"
             />
           </div>
 
           {/* Floating credential badge */}
-          <div className="absolute -bottom-6 left-5 flex items-center gap-4 border border-line bg-card px-6 py-4 shadow-2xl sm:left-8">
-            <span className="font-display text-4xl font-medium leading-none text-accent">
+          <div className="absolute -bottom-4 right-5 hidden items-center gap-4 border border-line bg-card px-6 py-4 shadow-2xl lg:flex">
+            <span className="font-display text-4xl font-semibold leading-none text-accent">
               {hero.badge.value}
             </span>
-            <span className="text-[11px] font-semibold uppercase leading-snug tracking-[0.22em] text-muted">
+            <span className="text-[11px] font-bold uppercase leading-snug tracking-[0.24em] text-muted">
               {hero.badge.label}
             </span>
           </div>

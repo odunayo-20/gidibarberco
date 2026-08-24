@@ -1,84 +1,110 @@
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { Scissors, Shirt, Flame, Baby, Palette, Droplets, ArrowRight } from "lucide-react";
 
 import type { ServiceItemConfig } from "@/lib/config/types";
 import { siteConfig } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
+import { buttonVariants } from "@/components/ui/button";
 
-interface ServiceItemProps {
+/** Map service IDs to icons */
+const iconMap: Record<string, typeof Scissors> = {
+  "classic-cut": Scissors,
+  "skin-fade": Scissors,
+  "beard-sculpt": Shirt,
+  "cut-beard-combo": Flame,
+  "premium-grooming": Palette,
+  "kids-cut": Baby,
+};
+
+/** Placeholder gradient tiles for service images */
+const placeholderImages: Record<string, string> = {
+  "classic-cut": "/images/gallery-cut-02.jpg",
+  "skin-fade": "/images/gallery-fade-01.jpg",
+  "beard-sculpt": "/images/gallery-beard-01.jpg",
+  "cut-beard-combo": "/images/gallery-shave-01.jpg",
+  "premium-grooming": "/images/gallery-fade-02.jpg",
+  "kids-cut": "/images/gallery-style-01.jpg",
+};
+
+interface ServiceCardProps {
   service: ServiceItemConfig;
   index: number;
   bookingHref: string;
 }
 
-function ServiceItem({ service, index, bookingHref }: ServiceItemProps) {
+function ServiceCard({ service, index, bookingHref }: ServiceCardProps) {
+  const Icon = iconMap[service.id] ?? Scissors;
+  const imageSrc = placeholderImages[service.id] ?? "/images/gallery-fade-01.jpg";
+
   return (
-    <li
-      className={cn(
-        "group relative transition-colors duration-300 hover:bg-surface",
-        service.featured && "bg-surface/60",
-      )}
-    >
-      {service.featured ? (
-        <span
-          aria-hidden
-          className="absolute inset-y-0 left-0 w-[3px] bg-accent"
-        />
-      ) : null}
-
-      <a
-        href={bookingHref}
-        className="flex items-center gap-x-5 px-4 py-7 md:gap-x-8 md:py-8 lg:px-8"
+    <Reveal delay={index * 80}>
+      <article
+        className={cn(
+          "service-card group relative flex flex-col overflow-hidden border border-line bg-card transition-all duration-500 hover:border-accent/40",
+          service.featured &&
+            "ring-1 ring-accent/30",
+        )}
       >
-        {/* Index */}
-        <span
-          aria-hidden
-          className="hidden w-10 shrink-0 font-display text-sm text-muted/70 md:block"
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        {/* Name + description */}
-        <div className="min-w-0 flex-1">
-          <h3 className="flex flex-wrap items-center gap-x-4 gap-y-2 font-display text-xl font-medium uppercase tracking-wide text-foreground md:text-2xl">
-            {service.name}
-            {service.featured ? (
-              <span className="border border-accent/50 px-2.5 py-1 font-sans text-[9px] font-bold uppercase tracking-[0.24em] text-accent">
-                Most Booked
-              </span>
-            ) : null}
-          </h3>
-          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-            {service.description}
-          </p>
+        {/* Image */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden">
+          <Image
+            src={imageSrc}
+            alt={service.name}
+            fill
+            loading={index < 3 ? "eager" : "lazy"}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="service-card-img object-cover"
+          />
+          {/* Dark overlay */}
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-t from-card/80 via-card/20 to-transparent"
+          />
+          {/* Icon badge */}
+          <span
+            aria-hidden
+            className="absolute left-4 bottom-4 flex size-10 items-center justify-center border border-accent/50 bg-background/80 text-accent backdrop-blur-sm"
+          >
+            <Icon className="size-4" strokeWidth={1.75} />
+          </span>
+          {service.featured ? (
+            <span className="absolute right-3 top-3 border border-accent/60 bg-background/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-accent backdrop-blur-sm">
+              Most Booked
+            </span>
+          ) : null}
         </div>
 
-        {/* Dotted leader (desktop) */}
-        <span
-          aria-hidden
-          className="mb-3 hidden flex-1 border-b border-dotted border-muted/30 self-end lg:block"
+        {/* Content */}
+        <div className="flex flex-1 flex-col p-5">
+          <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-foreground group-hover:text-accent transition-colors duration-300">
+            {service.name}
+          </h3>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+            {service.description}
+          </p>
+
+          <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
+            <span className="font-display text-2xl font-semibold text-accent">
+              {service.price}
+            </span>
+            {service.duration ? (
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+                {service.duration}
+              </span>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Full card link */}
+        <a
+          href={bookingHref}
+          aria-label={`Book ${service.name}`}
+          className="absolute inset-0"
         />
-
-        {/* Duration */}
-        {service.duration ? (
-          <span className="hidden shrink-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted sm:block">
-            {service.duration}
-          </span>
-        ) : null}
-
-        {/* Price */}
-        <span className="shrink-0 font-display text-2xl font-medium text-accent md:text-3xl">
-          {service.price}
-        </span>
-
-        {/* Hover affordance */}
-        <ArrowUpRight
-          aria-hidden
-          className="size-5 shrink-0 -translate-x-1 translate-y-1 text-accent opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
-        />
-      </a>
-    </li>
+      </article>
+    </Reveal>
   );
 }
 
@@ -93,25 +119,42 @@ export function Services() {
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
-          eyebrow={services.eyebrow}
-          title={services.title}
-          description={services.description}
+          eyebrow="OUR SERVICES"
+          title="Services We Offer"
+          align="center"
+          divider
         />
 
-        <ul className="mt-16 border-y border-line">
+        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.items.map((service, index) => (
-            <ServiceItem
+            <ServiceCard
               key={service.id}
               service={service}
               index={index}
               bookingHref={services.bookingHref}
             />
           ))}
-        </ul>
+        </div>
 
-        <Reveal delay={150}>
-          <p className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.22em] text-muted">
+        <Reveal delay={200}>
+          <div className="mt-12 text-center">
+            <a
+              href={services.bookingHref}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "mx-auto",
+              )}
+            >
+              View All Services
+              <ArrowRight aria-hidden className="size-4" />
+            </a>
+          </div>
+        </Reveal>
+
+        <Reveal delay={300}>
+          <p className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-[0.22em] text-muted">
             <span>All prices include consultation &amp; styled finish</span>
+            <span className="h-3 w-px bg-line" aria-hidden />
             <span className="text-accent">Walk-ins welcome</span>
           </p>
         </Reveal>

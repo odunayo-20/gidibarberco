@@ -17,10 +17,11 @@ export function Team() {
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
-          eyebrow={team.eyebrow}
+          eyebrow="MEET OUR BARBERS"
           title={team.title}
           description={team.description}
           align="center"
+          divider
         />
 
         <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">

@@ -359,13 +359,13 @@ export const siteConfig: BarberSiteConfig = {
    * Change these values to re-skin the entire template.
    */
   theme: {
-    background: "#050a07",
-    surface: "#0a130f",
-    card: "#0f1c16",
-    foreground: "#f4f1e9",
-    muted: "#8fa397",
-    accent: "#cca43b",
-    accentStrong: "#e5c158",
-    line: "rgba(244, 241, 233, 0.08)",
+    background: "#080808",
+    surface: "#0d0d0d",
+    card: "#111111",
+    foreground: "#f5f5f5",
+    muted: "#b5b5b5",
+    accent: "#c89b3c",
+    accentStrong: "#e1be6a",
+    line: "rgba(255, 255, 255, 0.08)",
   },
 };

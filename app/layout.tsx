@@ -10,11 +10,13 @@ import { MobileBookingBar } from "@/components/layout/MobileBookingBar";
 const oswald = Oswald({
   subsets: ["latin"],
   variable: "--font-oswald",
+  display: "swap",
 });
 
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -24,16 +26,42 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.brand.name}`,
   },
   description: siteConfig.hero.description,
+  keywords: [
+    "barber shop Lagos",
+    "premium barber Lagos",
+    "fade haircut Lagos",
+    "beard grooming Lagos",
+    "Lekki barber",
+    "men's haircut Lagos",
+    "best barber Lagos",
+    "Gidi Barber",
+  ],
   openGraph: {
     title: `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`,
     description: siteConfig.hero.description,
     type: "website",
-    images: [{ url: siteConfig.hero.image.src, alt: siteConfig.hero.image.alt }],
+    url: siteConfig.brand.siteUrl,
+    siteName: siteConfig.brand.name,
+    images: [
+      { url: siteConfig.hero.image.src, alt: siteConfig.hero.image.alt },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`,
+    description: siteConfig.hero.description,
+    images: [siteConfig.hero.image.src],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 export const viewport: Viewport = {
   themeColor: siteConfig.theme.background,
+  width: "device-width",
+  initialScale: 1,
 };
 
 /**
@@ -51,7 +79,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       className={`${oswald.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
